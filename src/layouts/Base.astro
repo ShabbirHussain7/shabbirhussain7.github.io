@@ -29,6 +29,7 @@ const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'n
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <meta name="robots" content="max-image-preview:large" />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href={site.photo} />
@@ -53,6 +54,7 @@ const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'n
 
     <link rel="me" href={site.links.github} />
     <link rel="me" href={site.links.linkedin} />
+    <link rel="me" href={site.links.orcid} />
 
     <slot name="head" />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

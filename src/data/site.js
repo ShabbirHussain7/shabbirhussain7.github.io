@@ -9,6 +9,8 @@ export const site = {
   affiliation: 'University of Michigan',
   // Shown obfuscated on the page to keep scrapers away.
   emailDisplay: 'shabbirx [at] umich [dot] edu',
+  // When the homepage or CV last really changed (sitemap and structured data). Papers have their own.
+  updated: '2026-12-23',
   photo: '/shabbir-hussain.jpg',
   photoWidth: 640,
   photoHeight: 623,
@@ -39,9 +41,13 @@ export const people = {
   lab: { name: 'Censored Planet', url: 'https://censoredplanet.org/' },
 };
 
-export const papers = [
+// Hidden for anonymity while under review: set to true to show CenShaper on the site again.
+export const showCenShaper = false;
+
+const allPapers = [
   {
     slug: 'censhaper',
+    updated: '2026-11-24',
     title: 'CenShaper: Shaping Proxy Traffic for Censorship Circumvention',
     shortTitle: 'CenShaper',
     pageTitle: 'CenShaper: Shaping Proxy Traffic for Censorship Circumvention',
@@ -76,6 +82,7 @@ export const papers = [
   },
   {
     slug: 'cenkl',
+    updated: '2026-11-19',
     title: 'CenKL: Information-Theoretic Visibility into Censorship Circumvention Traffic Patterns',
     shortTitle: 'CenKL',
     pageTitle: 'CenKL: Visibility into Censorship Circumvention Traffic',
@@ -112,8 +119,11 @@ export const papers = [
   },
 ];
 
-export const news = [
+export const papers = allPapers.filter((p) => showCenShaper || p.slug !== 'censhaper');
+
+const allNews = [
   {
+    censhaper: true,
     date: 'Nov 2026',
     html: `My first first-author paper, <a href="/papers/censhaper/">CenShaper</a>, is out on arXiv! It disguises each circumvention proxy as a different real-world TLS server, making proxies much harder to detect through traffic analysis. Tool developers interested in the code can <a href="/papers/censhaper/#code">reach out</a>.`,
   },
@@ -134,6 +144,8 @@ export const news = [
     html: `Built the new <a href="https://censoredplanet.org/">Censored Planet website</a>.`,
   },
 ];
+
+export const news = allNews.filter((n) => showCenShaper || !n.censhaper);
 
 export const teaching = [
   { date: 'Spring 2024', text: 'Teaching Assistant, Machine Learning for Social Scientists, LUMS' },

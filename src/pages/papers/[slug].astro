@@ -21,6 +21,7 @@ const jsonLd = [
     name: paper.title,
     abstract: paper.abstract,
     datePublished: paper.date ?? String(paper.year),
+    dateModified: paper.updated,
     author: paper.authors.map((name) =>
       name === site.name
         ? { '@type': 'Person', '@id': `${site.url}/#person`, name, url: `${site.url}/` }

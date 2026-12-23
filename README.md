@@ -9,7 +9,8 @@ Personal site of Shabbir Hussain. Static HTML built with [Astro](https://astro.b
 - **Paper pages**: `src/pages/papers/[slug].astro`
 - **Styles**: `src/styles/global.css`
 - **Meta tags and structured data**: `src/layouts/Base.astro`
-- **CV**: `main.tex`, then `npm run cv` to rebuild `public/Shabbir_Hussain_CV.pdf` (needs `pdflatex`)
+- **After a real content change**: update the `updated` dates in `src/data/site.js`
+- **CV**: `main.tex`, then `npm run cv` to rebuild `public/Shabbir_Hussain_CV.pdf` (needs `pdflatex` or `tectonic`)
 
 ## Commands
 
@@ -19,4 +20,5 @@ npm run dev      # local preview at http://localhost:4321
 npm run build    # build to dist/
 npm run cv       # compile main.tex into public/Shabbir_Hussain_CV.pdf
 npm run deploy   # build and publish dist/ to the gh-pages branch
+npm run indexnow # after a deploy: tell Bing and other IndexNow engines
 ```

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, people, papers, news, teaching, awards } from '../data/site.js';
+import { site, people, papers, news, teaching, awards, showCenShaper } from '../data/site.js';
 
 const sameAs = Object.values(site.links).filter(Boolean);
 const person = {
@@ -11,6 +11,9 @@ const person = {
   familyName: site.familyName,
   url: `${site.url}/`,
   image: site.url + site.photo,
+  alternateName: 'ShabbirHussain7',
+  identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: '0009-0004-7186-1948', url: site.links.orcid },
+  disambiguatingDescription: 'Computer security and privacy researcher at the University of Michigan',
   jobTitle: 'PhD Student in Computer Science and Engineering',
   description:
     'Computer Science PhD student at the University of Michigan and a researcher with Censored Planet, advised by Prof. Roya Ensafi. Works on Internet security and privacy, including censorship circumvention, web tracking, and cloud security. Co-author of CenKL (IEEE S&P 2027).',
@@ -35,7 +38,8 @@ const jsonLd = [
     '@id': `${site.url}/#profile`,
     url: `${site.url}/`,
     name: site.name,
-    dateModified: new Date().toISOString(),
+    dateCreated: '2025-10-09',
+    dateModified: site.updated,
     mainEntity: person,
   },
   {
@@ -91,8 +95,8 @@ const jsonLd = [
           <a href={people.roya.url}>Prof. Roya Ensafi</a> as part of <a href={people.lab.url}>Censored Planet</a>. My
           research is in network security and privacy: I measure how Internet users are censored and tracked, and
           build systems that help defend against it. Most recently I have worked on how censors detect circumvention
-          tools from the shape of their traffic, and on <a href="/papers/censhaper/">shaping proxy traffic</a> so it is
-          harder to detect. My earlier research studied web tracking and misconfigurations in
+          tools from the shape of their traffic{showCenShaper && <>, and on <a href="/papers/censhaper/">shaping proxy traffic</a> so it is
+          harder to detect</>}. My earlier research studied web tracking and misconfigurations in
           cloud applications.
         </p>
         <p>

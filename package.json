@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "cv": "sh scripts/build-cv.sh",
+    "indexnow": "sh scripts/indexnow.sh",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist --nojekyll"
   },
